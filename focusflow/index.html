@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FocusFlow — планировщик задач и трекер привычек.">
+  <title>FocusFlow — пространство продуктивности</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FocusFlow — главная"><span class="brand-mark">✳</span><span>focus<span class="brand-accent">flow</span></span></a>
+      <div class="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-view="overview"><span>◫</span> Обзор</button>
+        <button class="nav-link" data-view="tasks"><span>☷</span> Все задачи <span class="nav-count" id="nav-task-count">0</span></button>
+        <button class="nav-link" data-view="habits"><span>✧</span> Привычки</button>
+        <button class="nav-link" data-view="analytics"><span>▥</span> Аналитика</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✦</div><strong>Маленькие шаги — большие результаты</strong><p>Сосредоточься на прогрессе, а не на идеале.</p></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Мой профиль</strong><small>Личное пространство</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb">Моё пространство <span>/</span> <b id="crumb-current">Обзор</b></div>
+        <div class="top-actions">
+          <div class="date-pill" id="today-date"></div>
+          <button class="icon-button" id="theme-toggle" title="Переключить тему" aria-label="Переключить тему">◐</button>
+          <div class="avatar small-avatar">A</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="welcome-date">ТВОЙ ПЛАН НА СЕГОДНЯ</p><h1>Хорошего дня! <span class="wave">✦</span></h1><p class="subtitle">Двигайся в своём темпе. Каждый шаг имеет значение.</p></div>
+          <button class="primary-button" id="quick-add"><span>＋</span> Новая задача</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Задачи на сегодня</span><span class="stat-icon violet">☷</span></div><div class="stat-number" id="stat-today">0</div><div class="stat-foot"><span class="dot violet-dot"></span> <span id="stat-today-note">0 выполнено</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Выполнено</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="stat-done">0</div><div class="stat-foot"><span class="trend">↗</span> Всего завершённых задач</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Активные привычки</span><span class="stat-icon orange">✧</span></div><div class="stat-number" id="stat-habits">0</div><div class="stat-foot"><span class="dot orange-dot"></span> Продолжай серию</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Продуктивность</span><span class="stat-icon blue">◌</span></div><div class="stat-number" id="stat-progress">0%</div><div class="progress-track"><span id="progress-bar"></span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><h2>Задачи на сегодня</h2><p>Самое важное — в фокусе</p></div><button class="text-button" data-go="tasks">Все задачи <span>→</span></button></div>
+            <div id="today-task-list" class="task-list"></div>
+            <button class="add-inline" id="inline-add">＋ Добавить задачу</button>
+          </section>
+          <section class="panel habits-panel">
+            <div class="panel-heading"><div><h2>Мои привычки</h2><p>Регулярность создаёт результат</p></div><button class="text-button" data-go="habits">Все <span>→</span></button></div>
+            <div id="today-habit-list" class="habit-list"></div>
+          </section>
+        </div>
+        <section class="panel quote-panel"><div class="quote-mark">“</div><div><p>Не обязательно видеть всю лестницу. Достаточно сделать первый шаг.</p><small>ТВОЁ НАПОМИНАНИЕ НА СЕГОДНЯ</small></div><span class="quote-spark">✳</span></section>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><p class="eyebrow">ПЛАНИРУЙ И ДЕЙСТВУЙ</p><h1>Все задачи</h1><p class="subtitle">Собери мысли в план и освободи место для важного.</p></div><button class="primary-button" id="tasks-add"><span>＋</span> Новая задача</button></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="task-search" type="search" placeholder="Поиск задач..." aria-label="Поиск задач"></label>
+          <select id="task-filter" aria-label="Фильтр задач"><option value="all">Все задачи</option><option value="active">Активные</option><option value="completed">Выполненные</option><option value="today">На сегодня</option></select>
+          <select id="task-sort" aria-label="Сортировка задач"><option value="date">По дате</option><option value="priority">По приоритету</option><option value="created">Сначала новые</option></select>
+        </div>
+        <div class="task-summary" id="task-summary"></div>
+        <div class="panel full-panel"><div id="all-task-list" class="task-list large-list"></div></div>
+      </section>
+
+      <section class="view" id="view-habits">
+        <div class="page-heading"><div><p class="eyebrow">СТАНЬ ЛУЧШЕ НА 1% КАЖДЫЙ ДЕНЬ</p><h1>Мои привычки</h1><p class="subtitle">Отмечай маленькие победы и наблюдай за сериями.</p></div><button class="primary-button" id="habit-add"><span>＋</span> Новая привычка</button></div>
+        <div class="habit-summary-grid">
+          <div class="mini-stat"><span>Привычек всего</span><strong id="habit-total">0</strong></div>
+          <div class="mini-stat"><span>Отмечено сегодня</span><strong id="habit-checked">0</strong></div>
+          <div class="mini-stat"><span>Лучшая серия</span><strong id="habit-best">0 дней</strong></div>
+        </div>
+        <div id="all-habit-list" class="habits-grid"></div>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="page-heading"><div><p class="eyebrow">ТВОЙ ПУТЬ В ЦИФРАХ</p><h1>Аналитика</h1><p class="subtitle">Посмотри, как последовательность превращается в результат.</p></div></div>
+        <div class="analytics-grid">
+          <section class="panel chart-panel"><div class="panel-heading"><div><h2>Задачи по статусу</h2><p>Текущее распределение</p></div></div><div id="status-chart" class="bar-chart"></div></section>
+          <section class="panel chart-panel"><div class="panel-heading"><div><h2>Привычки сегодня</h2><p>Твой ежедневный прогресс</p></div></div><div class="circle-wrap"><div class="progress-ring" id="habit-ring"><div><strong id="habit-ring-value">0%</strong><small>выполнено</small></div></div></div></section>
+        </div>
+        <section class="panel insights-panel"><div class="panel-heading"><div><h2>Твоя статистика</h2><p>Общий результат за всё время</p></div></div><div class="insight-row"><span>Всего создано задач</span><strong id="insight-created">0</strong></div><div class="insight-row"><span>Успешно завершено</span><strong id="insight-completed">0</strong></div><div class="insight-row"><span>Активных привычек</span><strong id="insight-habits">0</strong></div></section>
+      </section>
+
+      <footer class="footer-note">Сделано с фокусом <span>✳</span> · FocusFlow</footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">НЕБОЛЬШОЙ ШАГ К ЦЕЛИ</p><h2 id="task-modal-title">Новая задача</h2></div><button type="button" class="close-button" data-close="task-dialog" aria-label="Закрыть">×</button></div>
+      <label class="field-label">Название задачи<input id="task-title" maxlength="90" required placeholder="Например, подготовить презентацию"></label>
+      <label class="field-label">Описание <textarea id="task-description" maxlength="240" rows="2" placeholder="Дополнительные детали (необязательно)"></textarea></label>
+      <div class="form-two"><label class="field-label">Срок<input id="task-date" type="date" required></label><label class="field-label">Приоритет<select id="task-priority"><option value="medium">Средний</option><option value="high">Высокий</option><option value="low">Низкий</option></select></label></div>
+      <label class="field-label">Категория<select id="task-category"><option>Личное</option><option>Учёба</option><option>Работа</option><option>Здоровье</option><option>Другое</option></select></label>
+      <p class="form-error" id="task-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="task-dialog">Отмена</button><button type="submit" class="primary-button">Сохранить задачу</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="habit-dialog" class="modal">
+    <form id="habit-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">ШАГ ЗА ШАГОМ</p><h2>Новая привычка</h2></div><button type="button" class="close-button" data-close="habit-dialog" aria-label="Закрыть">×</button></div>
+      <label class="field-label">Название привычки<input id="habit-title" maxlength="55" required placeholder="Например, читать 20 минут"></label>
+      <label class="field-label">Эмодзи<input id="habit-icon" maxlength="4" value="🌱" placeholder="🌱"></label>
+      <p class="form-error" id="habit-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="habit-dialog">Отмена</button><button type="submit" class="primary-button">Добавить привычку</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
